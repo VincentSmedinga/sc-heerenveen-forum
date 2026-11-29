@@ -165,8 +165,10 @@ def read_dump(path):
     # moved topic, so they are valid legacy URLs. Only real topics decide which boards are populated.
     topics = {r["topic_id"] for r in all_topics}
     with_topics = {r["forum_id"] for r in all_topics if r["topic_moved_id"] == "0"}
-    forums = {r["forum_id"] for r in dicts("forums") if r["forum_type"] == "1"}  # every postable board
-    populated = forums & with_topics  # boards that hold at least one real topic
+    all_forums = list(dicts("forums"))
+    forums = {r["forum_id"] for r in all_forums}  # categories and link forums exist too
+    postable = {r["forum_id"] for r in all_forums if r["forum_type"] == "1"}
+    populated = postable & with_topics  # boards that hold at least one real topic
     # Only ids are needed from posts; each row starts with "(post_id,topic_id,".
     start = text.index("INSERT INTO `posts` VALUES\n")
     end = text.index("/*!40000 ALTER TABLE `posts` ENABLE KEYS */;", start)  # post text can contain ";\n"
@@ -200,7 +202,7 @@ def main():
     if args.dump:
         print("reading dump", file=sys.stderr)
         topics, forums, populated, posts = read_dump(args.dump)
-        print(f"  {len(topics)} topics, {len(forums)} boards ({len(populated)} with topics), {len(posts)} posts", file=sys.stderr)
+        print(f"  {len(topics)} topics, {len(forums)} forum rows ({len(populated)} boards with topics), {len(posts)} posts", file=sys.stderr)
         known = {"topic": topics, "forum": forums, "post": posts}
         for t in topics:
             add(f"https://{CANONICAL_HOST}/forum/viewtopic.php?t={t}", "topic", t, "", "phpbb-dump")
