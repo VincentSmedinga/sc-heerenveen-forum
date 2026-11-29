@@ -154,7 +154,8 @@ def table_columns(text, table):
 
 
 def read_dump(path):
-    text = open(path, encoding="utf8", errors="replace").read()
+    with open(path, encoding="utf8", errors="replace") as fh:
+        text = fh.read()
 
     def dicts(table):
         cols = table_columns(text, table)

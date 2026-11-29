@@ -16,8 +16,7 @@ These are this project's settings.
 - **Conventions:** short branch names; Conventional Commits for commits and pull request titles.
 - **Ready and done:** a change is done when the checks pass and the README matches.
   Approval line of an issue: "Goedgekeurd door de projecteigenaar op `<dag> <maand> <jaar>`."
-- **Checks:** none yet, and no CI.
-  Add them here with the first code.
+- **Checks:** `python3 -m unittest discover -s tests`; no CI yet.
 - **Review checklists:** this file and the README. Every pull request is reviewed.
 - **Push and pull request:** ask first.
 - **Merge:** the owner. Standing approvals: none.
