@@ -99,8 +99,8 @@ def normalise(original, mime):
         f, t = num(q.get("f")), num(q.get("t"))
         qs = "&".join(x for x in (f and f"f={f}", t and f"t={t}") if x)
         return out("feed.php" + (f"?{qs}" if qs else ""), "feed", t or f or "")
-    # Static resources (smilies, styles, images) don't need redirects.
-    if re.search(r"\.(gif|jpe?g|png|css|js|ico|swf)$", page, re.I) or (mime or "").startswith(("image/", "text/css")):
+    # Static resources (smilies, styles, images, fonts) don't need redirects.
+    if re.search(r"\.(gif|jpe?g|png|svg|css|js|ico|swf|eot|otf|ttf|woff2?)$", page, re.I) or (mime or "").startswith(("image/", "text/css", "font/")):
         return None, "asset", None, None
     return out(page, "other")  # posting.php, login.php, search.php, privmsg.php, ...
 
