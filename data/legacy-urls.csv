@@ -614,12 +614,12 @@ https://sc.heerenveen.org/forum/viewforum.php?f=16&start=20,forum,16,20,yes,wayb
 https://sc.heerenveen.org/forum/viewforum.php?f=16&start=40,forum,16,40,yes,wayback
 https://sc.heerenveen.org/forum/viewforum.php?f=16&start=60,forum,16,60,yes,wayback
 https://sc.heerenveen.org/forum/viewforum.php?f=16&start=80,forum,16,80,yes,wayback
-https://sc.heerenveen.org/forum/viewforum.php?f=17,forum,17,,no,wayback
-https://sc.heerenveen.org/forum/viewforum.php?f=18,forum,18,,no,wayback
+https://sc.heerenveen.org/forum/viewforum.php?f=17,forum,17,,yes,wayback
+https://sc.heerenveen.org/forum/viewforum.php?f=18,forum,18,,yes,wayback
 https://sc.heerenveen.org/forum/viewforum.php?f=27,forum,27,,yes,phpbb-dump;wayback
 https://sc.heerenveen.org/forum/viewforum.php?f=27&start=20,forum,27,20,yes,wayback
 https://sc.heerenveen.org/forum/viewforum.php?f=27&start=40,forum,27,40,yes,wayback
-https://sc.heerenveen.org/forum/viewforum.php?f=32,forum,32,,no,wayback
+https://sc.heerenveen.org/forum/viewforum.php?f=32,forum,32,,yes,wayback
 https://sc.heerenveen.org/forum/viewforum.php?f=33,forum,33,,yes,phpbb-dump;wayback
 https://sc.heerenveen.org/forum/viewforum.php?f=35,forum,35,,yes,phpbb-dump;wayback
 https://sc.heerenveen.org/forum/viewforum.php?f=35&start=127,forum,35,127,yes,wayback
@@ -647,11 +647,6 @@ https://sc.heerenveen.org/forum/admin_new/index.php,other,,,,wayback
 https://sc.heerenveen.org/forum/apariciones.htm,other,,,,wayback
 https://sc.heerenveen.org/forum/app.php/help/faq,other,,,,wayback
 https://sc.heerenveen.org/forum/app.php/user/forgot_password,other,,,,wayback
-https://sc.heerenveen.org/forum/assets/fonts/fontawesome-webfont.eot,other,,,,wayback
-https://sc.heerenveen.org/forum/assets/fonts/fontawesome-webfont.svg,other,,,,wayback
-https://sc.heerenveen.org/forum/assets/fonts/fontawesome-webfont.ttf,other,,,,wayback
-https://sc.heerenveen.org/forum/assets/fonts/fontawesome-webfont.woff,other,,,,wayback
-https://sc.heerenveen.org/forum/assets/fonts/fontawesome-webfont.woff2,other,,,,wayback
 https://sc.heerenveen.org/forum/contact.php,other,,,,wayback
 https://sc.heerenveen.org/forum/cron.php,other,,,,wayback
 https://sc.heerenveen.org/forum/emailbook.lasso,other,,,,wayback
