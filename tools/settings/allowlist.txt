@@ -16,6 +16,8 @@ extensions_enabled
 forum_description
 forum_title
 maintenance_mode
+flarum-core.notify_admins_on_abandoned
+show_advanced_settings
 show_language_selector
 version
 welcome_message
@@ -96,8 +98,15 @@ fof-gamification.rankAmt
 fof-gamification.showVotesOnDiscussionPage
 fof-gamification.upVotesOnly
 fof-gamification.useAlternateLayout
+fof-upload.addsWatermarks
+fof-upload.awsS3UsePathStyleEndpoint
+fof-upload.disableDownloadLogging
+fof-upload.disableHotlinkProtection
 fof-upload.generateThumbnails
 fof-upload.maxFileSize
+fof-upload.mimeTypes
+fof-upload.mustResize
+fof-upload.seededMimePermissions
 fof-upload.svgAnimateAllowed
 fof-upload.thumbnailMaxWidth
 fof-upload.thumbnailQuality

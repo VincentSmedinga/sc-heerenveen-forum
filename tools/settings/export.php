@@ -51,13 +51,20 @@ function connect(array $db): PDO
     }
 }
 
-/** Runs one SELECT on one exported table; the table is named in errors without its prefix. */
-function select(PDO $pdo, string $prefix, string $table, array $columns, string $order): array
+/**
+ * Runs one SELECT on one exported table; the table is named in errors without its prefix.
+ * An optional table, which an extension creates only once it is switched on, gives null when it is missing.
+ */
+function select(PDO $pdo, string $prefix, string $table, array $columns, string $order, bool $optional = false): ?array
 {
     $sql = 'SELECT '.implode(', ', $columns).' FROM '.$prefix.$table.' ORDER BY '.$order;
     try {
         return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     } catch (PDOException $e) {
+        $missing = $e->getCode() === '42S02' || str_contains($e->getMessage(), 'no such table');
+        if ($optional && $missing) {
+            return null;
+        }
         fail('could not read table '.$table, $e);
     }
 }
@@ -130,9 +137,9 @@ function export(PDO $pdo, string $prefix, array $policy): array
         $tags[] = $tag;
     }
 
-    $ranks = [];
-    foreach (select($pdo, $prefix, 'ranks', ['id', 'points', 'name', 'color'], 'id') as $row) {
-        $ranks[] = ['id' => (int) $row['id'], 'points' => (int) $row['points'], 'name' => $row['name'], 'color' => $row['color']];
+    $ranks = select($pdo, $prefix, 'ranks', ['id', 'points', 'name', 'color'], 'id', true);
+    if ($ranks !== null) {
+        $ranks = array_map(fn ($row) => ['id' => (int) $row['id'], 'points' => (int) $row['points'], 'name' => $row['name'], 'color' => $row['color']], $ranks);
     }
 
     return ['settings' => $settings, 'groups' => $groups, 'permissions' => $permissions, 'tags' => $tags, 'ranks' => $ranks];

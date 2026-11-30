@@ -208,15 +208,24 @@ class ExportTest(unittest.TestCase):
         for text in details:
             self.assertNotIn(text, result.stdout + result.stderr)
 
-    def test_a_failed_query_prints_no_database_details(self):
+    def drop_table(self, table):
         db = sqlite3.connect(self.forum / "forum.sqlite")
-        db.execute(f"DROP TABLE {PREFIX}ranks")
+        db.execute(f"DROP TABLE {PREFIX}{table}")
         db.commit()
         db.close()
+
+    def test_without_the_ranks_table_ranks_are_null(self):
+        # fof/gamification creates the table only once it is switched on.
+        self.drop_table("ranks")
+        files = self.export()[1]
+        self.assertEqual(json.loads(files["ranks.json"]), None)
+
+    def test_a_failed_query_prints_no_database_details(self):
+        self.drop_table("tags")
         result = self.run_php()
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "")
-        self.assertIn("could not read table ranks", result.stderr)
+        self.assertIn("could not read table tags", result.stderr)
         self.assertNotIn(PREFIX, result.stderr)
         self.assertNotIn("forum.sqlite", result.stderr)
 
