@@ -10,5 +10,9 @@
 use Flarum\Extend;
 
 return [
-    // Register extenders here to customize your forum!
+    (new Extend\Frontend('forum'))
+        ->css(__DIR__.'/assets/css/custom.css'),
 ];
+
+
+
