@@ -9,9 +9,10 @@ tools/settings/allowlist.txt. Every other key is listed with its name only,
 and whether it differs from the default in tools/settings/defaults.json.
 
 Usage
-  tools/export-settings.py --ssh USER@HOST --forum /path/to/forum [--php php] [--out data/settings]
+  tools/export-settings.py --ssh USER@HOST [--port 22] --forum PATH [--php php] [--out data/settings]
 
---forum is the folder on the server that holds config.php.
+--forum is the folder on the server that holds config.php, absolute or relative
+to the home folder.
 """
 import argparse
 import base64
@@ -105,6 +106,7 @@ def report(export):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--ssh", required=True, help="USER@HOST of the server")
+    parser.add_argument("--port", default="22", help="SSH port (default: 22)")
     parser.add_argument("--forum", required=True, help="folder on the server that holds config.php")
     parser.add_argument("--php", default="php", help="PHP command on the server (default: php)")
     parser.add_argument("--out", type=Path, default=OUT)
@@ -112,7 +114,7 @@ def main():
 
     remote = f"{shlex.quote(args.php)} -- {shlex.quote(args.forum)}"
     program = build_program(read_allowlist(), read_defaults())
-    export = run(["ssh", "-o", "BatchMode=yes", args.ssh, remote], program)
+    export = run(["ssh", "-o", "BatchMode=yes", "-p", args.port, args.ssh, remote], program)
     write_record(export, args.out)
     report(export)
 
