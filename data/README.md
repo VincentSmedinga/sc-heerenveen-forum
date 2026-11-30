@@ -2,7 +2,7 @@
 
 ## settings/
 
-A snapshot of the settings stored in the forum's database, written by `tools/export-settings.py`; don't edit by hand. [settings/README.md](settings/README.md) describes the files and summarises, in Dutch, what differs from a fresh install.
+A snapshot of the settings stored in the forum's database. The JSON, HTML and LESS files are written by `tools/export-settings.py`; don't edit them by hand. [settings/README.md](settings/README.md) describes the files and summarises, in Dutch, what differs from a fresh install.
 
 ## legacy-urls.csv
 
