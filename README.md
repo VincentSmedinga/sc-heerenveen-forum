@@ -29,7 +29,7 @@ Het forum draait op [Flarum](https://flarum.org/) 2 (`2.0.0-rc.8`) op [forum.hee
 ### Alleen op de server
 
 - `config.php`: de databasegegevens en de url van het forum. Het staat nooit in de repository.
-- De database. Daarin staan naast de berichten en leden ook instellingen die het uiterlijk bepalen, waaronder `custom_header` (de header met de titel en "sinds 1998") en `custom_less` (de eigen opmaak, die onder meer de lettertypen uit `/assets/styling/fonts/` laadt).
+- De database. Daarin staan naast de berichten en leden ook instellingen die het uiterlijk bepalen, waaronder `custom_header` (de header met de titel en "sinds 1998") en `custom_less` (de eigen opmaak, die onder meer de lettertypen uit `/assets/styling/fonts/` laadt). Een momentopname van die instellingen staat in [`data/settings/`](data/settings/), zie [Instellingen uit de database](#instellingen-uit-de-database).
 - De uploads in `public_html/assets/`. Die moeten in de back-up.
 
 Een werkend forum heeft dus naast deze repository ook `config.php` en de database nodig.
@@ -52,11 +52,27 @@ Het image `composer:2` gebruikt de nieuwste PHP (nu 8.5), productie draait 8.4. 
 
 Werk `composer.lock` alleen bij met een bewuste update, zodat productie dezelfde versies houdt.
 
+## Instellingen uit de database
+
+Wat in het beheerpaneel is ingesteld, staat in de database: welke extensies aanstaan, het uiterlijk, de instellingen van Flarum en de extensies, de groepen en rechten, de tags en de rangen. [`data/settings/`](data/settings/) is daar een momentopname van, met een samenvatting van wat afwijkt van een schone installatie.
+
+Het is een momentopname: deze bestanden veranderen het forum niet, en een wijziging in het beheerpaneel staat hier pas na een nieuwe export. Exporteer opnieuw met:
+
+```bash
+python3 tools/export-settings.py --ssh <gebruiker>@<server> --port <poort> --forum <map met config.php>
+```
+
+Met `--identity <sleutel>` kies je de SSH-sleutel. Het script stuurt `tools/settings/export.php` via SSH naar PHP, zonder een bestand op de server te zetten. Dat leest alleen, en filtert op de server: een waarde komt alleen mee als de instelling in `tools/settings/allowlist.txt` staat. Zet daar nooit wachtwoorden, sleutels, e-mailadressen, mailservergegevens of antispamregels op. `git diff` laat daarna zien wat er sinds de vorige export is veranderd; werk de samenvatting in `data/settings/README.md` dan bij.
+
+De standaardwaarden in `tools/settings/defaults.json` komen uit een schone installatie van `composer.lock`. Hoe je die opnieuw maakt, staat in `tools/settings/defaults.php`.
+
 ## Tests
 
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+De tests van de export draaien PHP 8.4 in Docker, of met de lokale `php` als Docker er niet is. Zonder allebei worden ze overgeslagen.
 
 ## Licenties
 

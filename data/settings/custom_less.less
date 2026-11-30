@@ -1,0 +1,112 @@
+/* 
+  Flarum colors
+  a) #0061ac
+  b) #cadceb
+*/
+
+/* dm-sans-regular - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/styling/fonts/dm-sans-v17-latin-regular.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* dm-sans-800 - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 800;
+  src: url('/assets/styling/fonts/dm-sans-v17-latin-800.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* bebas-neue-regular - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Bebas Neue';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/styling/fonts/bebas-neue-v16-latin-regular.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+[data-colored-header="true"][data-theme^="light"] {
+  --header-colored-control-color: rgba(255, 255, 255, 90%);
+}
+
+[data-colored-header="true"][data-theme^="dark"] {
+  --header-colored-control-color: rgba(255, 255, 255, 90%);
+}
+
+.App-TopHeader {
+  /* background: #004384 url('/assets/styling/sch-header-new.webp') no-repeat center; */
+  background: #004384 url('/assets/styling/header2.webp') no-repeat center;
+  color: #fff;
+  padding-block: 1rem;
+}
+
+.App-TopHeader .Header-title,
+.App-TopHeader .Header-title a {
+  color: #fff;
+  float: none;
+  font-family: 'Bebas Neue';
+  font-size: 2rem;
+  line-height: 1;
+  padding-block: 0.5rem 0;
+}
+
+.App-TopHeader .Header-subtitle {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .App-TopHeader {
+    padding-block: 1.5rem 1rem;
+    padding-inline: 0.5rem;
+  }
+
+  .App-TopHeader .Header-title,
+  .App-TopHeader .Header-title a {
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+
+  .App-TopHeader .Header-subtitle {
+    text-align: left;
+  }
+}
+
+@media (min-width: 768px) {
+  .Hero .container {
+    padding-block: 0rem 1rem;
+  }
+}
+
+.App-header {
+  /* background: #cadceb; */
+}
+
+.TagHero--colored {
+  /* --hero-bg: #cadceb !important; */
+}
+
+.TagHero--colored .Hero-title,
+.TagHero--colored .Hero-subtitle {
+  /* color: #0061ac; */
+}
+
+/* Darkmode fixes for unread messages */
+[data-theme="dark"] .HeaderDropdown .Dropdown-toggle.new .Button-icon {
+    color: #fff;
+}
+[data-theme="dark"] .new .HeaderDropdownBubble {
+    background: #f00;
+    color: #fff;
+}

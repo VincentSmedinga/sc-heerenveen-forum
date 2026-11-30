@@ -1,0 +1,297 @@
+{
+  "allow_hide_own_posts": {
+    "default": "reply",
+    "differs": false,
+    "value": "reply"
+  },
+  "allow_post_editing": {
+    "default": "reply",
+    "differs": false,
+    "value": "reply"
+  },
+  "allow_renaming": {
+    "default": "10",
+    "differs": false,
+    "value": "10"
+  },
+  "allow_sign_up": {
+    "default": "1",
+    "differs": false,
+    "value": "1"
+  },
+  "allow_user_color_scheme": {
+    "default": "1",
+    "differs": false,
+    "value": "1"
+  },
+  "avatar_driver": {
+    "default": "default",
+    "differs": false,
+    "value": "default"
+  },
+  "color_scheme": {
+    "default": "auto",
+    "differs": false,
+    "value": "auto"
+  },
+  "custom_header": {
+    "differs": null,
+    "value": {
+      "file": "custom_header.html"
+    }
+  },
+  "custom_less": {
+    "default": "",
+    "differs": true,
+    "value": {
+      "file": "custom_less.less"
+    }
+  },
+  "default_locale": {
+    "default": "en",
+    "differs": true,
+    "value": "nl"
+  },
+  "default_route": {
+    "default": "/all",
+    "differs": false,
+    "value": "/all"
+  },
+  "display_name_driver": {
+    "default": "username",
+    "differs": true,
+    "value": "nickname"
+  },
+  "extensions_enabled": {
+    "default": "[\"flarum-approval\",\"flarum-bbcode\",\"flarum-emoji\",\"flarum-lang-english\",\"flarum-flags\",\"flarum-likes\",\"flarum-lock\",\"flarum-markdown\",\"flarum-mentions\",\"flarum-statistics\",\"flarum-sticky\",\"flarum-subscriptions\",\"flarum-suspend\",\"flarum-tags\"]",
+    "differs": true,
+    "value": "[\"flarum-audit\",\"flarum-flags\",\"flarum-tags\",\"flarum-suspend\",\"flarum-approval\",\"huseyinfiliz-sticky-title\",\"fof-upload\",\"fof-ignore-users\",\"fof-discussion-thumbnail\",\"fof-anti-spam\",\"flarum-subscriptions\",\"flarum-sticky\",\"flarum-statistics\",\"flarum-nicknames\",\"flarum-messages\",\"flarum-mentions\",\"flarum-markdown\",\"flarum-lock\",\"flarum-likes\",\"flarum-lang-english\",\"flarum-lang-dutch\",\"flarum-emoji\",\"flarum-bbcode\",\"datlechin-link-preview\"]"
+  },
+  "flarum-core.notify_admins_on_abandoned": {
+    "differs": null,
+    "value": ""
+  },
+  "flarum-markdown.mdarea": {
+    "default": "1",
+    "differs": false,
+    "value": "1"
+  },
+  "flarum-mentions.allow_username_format": {
+    "default": "1",
+    "differs": false,
+    "value": "1"
+  },
+  "flarum-sticky.only_sticky_unread_discussions": {
+    "default": "1",
+    "differs": false,
+    "value": "1"
+  },
+  "flarum-sticky.pin_sticky_on_all_discussions": {
+    "default": "1",
+    "differs": false,
+    "value": "1"
+  },
+  "flarum-tags.max_primary_tags": {
+    "default": "1",
+    "differs": false,
+    "value": "1"
+  },
+  "flarum-tags.max_secondary_tags": {
+    "default": "3",
+    "differs": false,
+    "value": "3"
+  },
+  "flarum-tags.min_primary_tags": {
+    "default": "1",
+    "differs": false,
+    "value": "1"
+  },
+  "flarum-tags.min_secondary_tags": {
+    "default": "0",
+    "differs": false,
+    "value": "0"
+  },
+  "fof-anti-spam.actions.moveDiscussionsToTags": {
+    "differs": null,
+    "withheld": true
+  },
+  "fof-anti-spam.api_key": {
+    "differs": null,
+    "withheld": true
+  },
+  "fof-discussion-thumbnail.link_to_discussion": {
+    "default": "0",
+    "differs": true,
+    "value": "1"
+  },
+  "fof-upload.addsWatermarks": {
+    "differs": null,
+    "value": ""
+  },
+  "fof-upload.awsS3UsePathStyleEndpoint": {
+    "differs": null,
+    "value": ""
+  },
+  "fof-upload.disableDownloadLogging": {
+    "differs": null,
+    "value": ""
+  },
+  "fof-upload.disableHotlinkProtection": {
+    "differs": null,
+    "value": ""
+  },
+  "fof-upload.generateThumbnails": {
+    "default": "1",
+    "differs": true,
+    "value": ""
+  },
+  "fof-upload.maxFileSize": {
+    "default": "2048",
+    "differs": true,
+    "value": "3072"
+  },
+  "fof-upload.mimeTypes": {
+    "differs": null,
+    "value": "{\"^image\\\\/(jpeg|png|gif|webp|avif|bmp|tiff|svg\\\\+xml)$\":{\"adapter\":\"local\",\"template\":\"image-preview\",\"permission_label\":\"Images\",\"permission_slug\":\"images\"}}"
+  },
+  "fof-upload.mustResize": {
+    "differs": null,
+    "value": ""
+  },
+  "fof-upload.seededMimePermissions": {
+    "differs": null,
+    "value": "[\"images\"]"
+  },
+  "fof-upload.svgAnimateAllowed": {
+    "default": "0",
+    "differs": true,
+    "value": ""
+  },
+  "fof-upload.thumbnailMaxWidth": {
+    "default": "1000",
+    "differs": false,
+    "value": "1000"
+  },
+  "fof-upload.thumbnailQuality": {
+    "default": "80",
+    "differs": false,
+    "value": "80"
+  },
+  "fof-upload.thumbnailWebp": {
+    "default": "1",
+    "differs": true,
+    "value": ""
+  },
+  "fontawesome_cdn_url": {
+    "default": "",
+    "differs": false,
+    "withheld": true
+  },
+  "fontawesome_kit_url": {
+    "default": "",
+    "differs": false,
+    "withheld": true
+  },
+  "fontawesome_source": {
+    "default": "local",
+    "differs": false,
+    "value": "local"
+  },
+  "forum_description": {
+    "default": "",
+    "differs": true,
+    "value": "Sinds 1998"
+  },
+  "forum_title": {
+    "default": "A new Flarum forum",
+    "differs": true,
+    "value": "sc Heerenveen Forum"
+  },
+  "huseyinfiliz-sticky-title.mobile_scroll_direction": {
+    "default": "always",
+    "differs": true,
+    "value": "scroll_down"
+  },
+  "logo_path": {
+    "differs": null,
+    "value": "logo-rbmhij1o.webp"
+  },
+  "mail_driver": {
+    "default": "mail",
+    "differs": true,
+    "value": "smtp"
+  },
+  "mail_encryption": {
+    "differs": null,
+    "withheld": true
+  },
+  "mail_format": {
+    "default": "multipart",
+    "differs": false,
+    "value": "multipart"
+  },
+  "mail_from": {
+    "default": "noreply@localhost",
+    "differs": true,
+    "withheld": true
+  },
+  "mail_host": {
+    "differs": null,
+    "withheld": true
+  },
+  "mail_password": {
+    "differs": null,
+    "withheld": true
+  },
+  "mail_port": {
+    "differs": null,
+    "withheld": true
+  },
+  "mail_smtp_verify_peer": {
+    "differs": null,
+    "withheld": true
+  },
+  "mail_username": {
+    "differs": null,
+    "withheld": true
+  },
+  "show_advanced_settings": {
+    "differs": null,
+    "value": ""
+  },
+  "slug_driver_Flarum\\User\\User": {
+    "default": "default",
+    "differs": false,
+    "value": "default"
+  },
+  "theme_colored_header": {
+    "default": "0",
+    "differs": true,
+    "value": "1"
+  },
+  "theme_primary_color": {
+    "default": "#4D698E",
+    "differs": true,
+    "value": "#0061ac"
+  },
+  "theme_secondary_color": {
+    "default": "#4D698E",
+    "differs": true,
+    "value": "#cadceb"
+  },
+  "version": {
+    "default": "2.0.0-rc.8",
+    "differs": false,
+    "value": "2.0.0-rc.8"
+  },
+  "welcome_message": {
+    "default": "Enjoy your new forum! Hop over to discuss.flarum.org if you have any questions, or to join our community!",
+    "differs": true,
+    "value": ""
+  },
+  "welcome_title": {
+    "default": "Welcome to Flarum",
+    "differs": true,
+    "value": ""
+  }
+}
