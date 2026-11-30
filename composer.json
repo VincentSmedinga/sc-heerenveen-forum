@@ -21,14 +21,16 @@
         "docs": "https://docs.flarum.org/"
     },
     "require": {
-        "flarum/core": "^2.0.0-rc.8",
-        "flarum/audit": "*",
+        "datlechin/flarum-link-preview": "*",
+        "flarum-lang/dutch": "*",
         "flarum/approval": "*",
+        "flarum/audit": "*",
         "flarum/bbcode": "*",
+        "flarum/core": "^2.0.0-rc.8",
         "flarum/emoji": "*",
-        "flarum/lang-english": "*",
         "flarum/flags": "*",
         "flarum/gdpr": "*",
+        "flarum/lang-english": "*",
         "flarum/likes": "*",
         "flarum/lock": "*",
         "flarum/markdown": "*",
@@ -40,7 +42,13 @@
         "flarum/sticky": "*",
         "flarum/subscriptions": "*",
         "flarum/suspend": "*",
-        "flarum/tags": "*"
+        "flarum/tags": "*",
+        "fof/anti-spam": "*",
+        "fof/discussion-thumbnail": "*",
+        "fof/gamification": "^2.0@beta",
+        "fof/ignore-users": "*",
+        "fof/upload": "*",
+        "huseyinfiliz/sticky-title": "*"
     },
     "config": {
         "preferred-install": "dist",
