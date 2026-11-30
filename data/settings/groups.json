@@ -1,0 +1,38 @@
+[
+  {
+    "color": "#B72A2A",
+    "icon": "fas fa-wrench",
+    "id": 1,
+    "is_hidden": false,
+    "name_plural": "Admins",
+    "name_singular": "Admin",
+    "position": 0
+  },
+  {
+    "color": null,
+    "icon": null,
+    "id": 2,
+    "is_hidden": false,
+    "name_plural": "Guests",
+    "name_singular": "Guest",
+    "position": 1
+  },
+  {
+    "color": null,
+    "icon": null,
+    "id": 3,
+    "is_hidden": false,
+    "name_plural": "Members",
+    "name_singular": "Member",
+    "position": 2
+  },
+  {
+    "color": "#80349E",
+    "icon": "fas fa-bolt",
+    "id": 4,
+    "is_hidden": false,
+    "name_plural": "Mods",
+    "name_singular": "Mod",
+    "position": 3
+  }
+]
