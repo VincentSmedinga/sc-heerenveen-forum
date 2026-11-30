@@ -1,0 +1,110 @@
+# Settings whose value tools/export-settings.py may publish in data/settings/.
+# One key per line; text after # is a comment. Every other key is exported
+# with its name only. Never add passwords, keys, tokens or other secrets, email
+# addresses or other personal data, mail server logins, or moderation settings
+# such as anti-spam rules and blocklists (issue #41).
+
+# Forum
+allow_hide_own_posts
+allow_post_editing
+allow_renaming
+allow_sign_up
+default_locale
+default_route
+display_name_driver
+extensions_enabled
+forum_description
+forum_title
+maintenance_mode
+show_language_selector
+version
+welcome_message
+welcome_title
+
+# Appearance
+allow_user_color_scheme
+color_scheme
+custom_footer
+custom_header
+custom_less
+favicon_path
+fontawesome_forced_style
+fontawesome_source
+logo_path
+show_theme_selector
+theme_colored_header
+theme_primary_color
+theme_secondary_color
+
+# Drivers and search
+avatar_driver
+pgsql_search_configuration
+search_cjk_mode
+search_driver_Flarum\Discussion\Discussion
+search_driver_Flarum\Group\Group
+search_driver_Flarum\Http\AccessToken
+search_driver_Flarum\Post\Post
+search_driver_Flarum\User\User
+slug_driver_Flarum\Discussion\Discussion
+slug_driver_Flarum\Tags\Tag
+slug_driver_Flarum\User\User
+
+# Mail: only how it is sent, not the server, the login or the sender
+mail_driver
+mail_format
+
+# Extensions
+datlechin-link-preview.cache_time
+datlechin-link-preview.enable_batch_requests
+datlechin-link-preview.google_favicon_fallback
+datlechin-link-preview.max_previews_per_post
+datlechin-link-preview.open_links_in_new_tab
+datlechin-link-preview.preview_internal_links
+datlechin-link-preview.skip_media_links
+flarum-emoji.cdn
+flarum-gdpr.allow-anonymization
+flarum-gdpr.allow-deletion
+flarum-gdpr.default-anonymous-username
+flarum-gdpr.default-erasure
+flarum-likes.like_own_post
+flarum-markdown.mdarea
+flarum-mentions.allow_username_format
+flarum-nicknames.max
+flarum-nicknames.min
+flarum-nicknames.random_username
+flarum-nicknames.set_on_registration
+flarum-realtime.index-typing-indicator
+flarum-realtime.index-typing-indicator-restricted
+flarum-realtime.notification-toast-dismiss-after
+flarum-realtime.release-discussion-updates
+flarum-realtime.release-discussion-updates-interval
+flarum-realtime.typing-indicator
+flarum-sticky.enable_display_excerpt
+flarum-sticky.only_sticky_unread_discussions
+flarum-sticky.pin_sticky_on_all_discussions
+flarum-tags.max_primary_tags
+flarum-tags.max_secondary_tags
+flarum-tags.min_primary_tags
+flarum-tags.min_secondary_tags
+fof-discussion-thumbnail.link_to_discussion
+fof-gamification.allowSelfVotes
+fof-gamification.altPostVotingUi
+fof-gamification.firstPostOnly
+fof-gamification.iconName
+fof-gamification.iconNameAlt
+fof-gamification.rankAmt
+fof-gamification.showVotesOnDiscussionPage
+fof-gamification.upVotesOnly
+fof-gamification.useAlternateLayout
+fof-upload.generateThumbnails
+fof-upload.maxFileSize
+fof-upload.svgAnimateAllowed
+fof-upload.thumbnailMaxWidth
+fof-upload.thumbnailQuality
+fof-upload.thumbnailWebp
+huseyinfiliz-sticky-title.blog_header
+huseyinfiliz-sticky-title.fof_pages_header
+huseyinfiliz-sticky-title.mobile_scroll_direction
+huseyinfiliz-sticky-title.scrubber_replace_original
+huseyinfiliz-sticky-title.tag_color_style
+huseyinfiliz-sticky-title.web_scrubber_title
