@@ -144,3 +144,17 @@ vite.config.ts.timestamp-*
 
 # Python bytecode
 __pycache__/
+
+# Flarum: the repository holds the source; what Composer, Flarum and the server
+# write stays out. The placeholder .gitignore files keep the folders.
+/config.php
+/auth.json
+/vendor/
+/storage/**
+!/storage/*/
+!/storage/*/.gitignore
+/public_html/assets/*
+!/public_html/assets/styling/
+!/public_html/assets/avatars/
+*.sql
+*.sql.gz
