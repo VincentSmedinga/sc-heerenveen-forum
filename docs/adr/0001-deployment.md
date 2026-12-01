@@ -29,7 +29,7 @@ GitHub Actions deployt over SSH en rsync in de mappen die er al zijn. Staging en
 
 - Eén workflowbestand beschrijft de hele deploy, voor beide omgevingen.
 - SSH, rsync en PHP 8.4 zijn op de server aanwezig, en [een runner van GitHub kan de server bereiken](#verbindingstest).
-- Mislukt `composer install`, dan stopt de deploy voordat de server is aangeraakt. De PHP-functies die de server uitschakelt (`exec`, `system`, `passthru`, `shell_exec` en `popen`) spelen op de runner geen rol.
+- Mislukt `composer install`, dan stopt de deploy voordat de server is aangeraakt. De PHP-functies die de server uitschakelt, waaronder `exec`, `system`, `passthru`, `shell_exec` en `popen`, spelen op de runner geen rol.
 - In de code van Flarum core `2.0.0-rc.8` roept alleen `php flarum info` zo'n functie aan; `migrate`, `assets:publish` en `cache:clear` in core niet. Extensies zijn niet gecontroleerd.
 - `composer.lock` bevat 176 pakketten, zonder dev-pakketten en zonder Composer-plugins, die allemaal als archief worden gedownload. `vendor/` kan dus buiten de server worden opgebouwd.
 - De server bevat gegevens die nergens anders bestaan. Met een lijst van paden raakt de deploy die niet aan.
@@ -40,7 +40,7 @@ GitHub Actions deployt over SSH en rsync in de mappen die er al zijn. Staging en
 | Alternatief | Waarom niet |
 | --- | --- |
 | De Git-manager van DirectAdmin, met een webhook | De documentatie van DirectAdmin beschrijft geen script dat na een deploy draait. Composer, de migraties en het legen van de cache hebben dan een tweede trigger nodig, en een deel van de deploy staat in het configuratiescherm. De webhook is niet getest; deze reden is genoeg. |
-| Een map per release, met een symlink die omschakelt | Voorlopig niet. Er is geen instelling die de document root van het forumdomein verandert, een symlink als `public_html/` is niet getest, en omschakelen draait een migratie niet terug. Dit kan later alsnog bovenop de gekozen aanpak. |
+| Een map per release, met een symlink die omschakelt | Voorlopig niet. Er is geen instelling gevonden die de document root van het forumdomein verandert, een symlink als `public_html/` is niet getest, en omschakelen draait een migratie niet terug. Dit kan later alsnog bovenop de gekozen aanpak. |
 | `composer install` op de server, over SSH | Op de server niet getest, en het verandert de actieve `vendor/` terwijl het forum draait. |
 | De hele projectmap synchroniseren met verwijderen, met een uitsluitlijst | Eén vergeten uitsluiting wist uploads. |
 | Een onderhoudsmodus via een vlagbestand dat `config.php` leest en dat de deploy aanmaakt en verwijdert | Voorlopig niet nodig. |
@@ -58,7 +58,7 @@ Na een nieuwe versie van Flarum core toont Flarum zijn updatepagina in plaats va
 
 De lijst bevat de bestanden van het forum: `composer.json`, `composer.lock`, `extend.php`, `site.php`, `flarum`, `assets/` en wat in de repository in `public_html/` staat. De precieze lijst, de triggers en een controle na afloop horen bij [issue #15](https://github.com/VincentSmedinga/sc-heerenveen-forum/issues/15).
 
-Verwijderen doet de deploy alleen in mappen die volledig van de repository zijn, zoals `vendor/`, `assets/`, `public_html/smilies/` en `public_html/assets/styling/`. Losse bestanden overschrijft hij; die verwijdert hij nooit vanzelf. Een bestand dat uit de repository verdwijnt, blijft dus op de server staan.
+Verwijderen doet de deploy alleen in mappen die volledig van de repository zijn, zoals `vendor/`, `assets/`, `public_html/smilies/` en `public_html/assets/styling/`. Losse bestanden overschrijft hij; die verwijdert hij nooit vanzelf. Verdwijnt zo'n los bestand uit de repository, dan blijft het op de server staan.
 
 ## Wat een deploy nooit verwijdert of overschrijft
 
