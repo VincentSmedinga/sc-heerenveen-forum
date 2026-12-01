@@ -33,7 +33,7 @@ GitHub Actions deployt over SSH en rsync in de mappen die er al zijn. Staging en
 - In de code van Flarum core `2.0.0-rc.8` roept alleen `php flarum info` zo'n functie aan; `migrate`, `assets:publish` en `cache:clear` in core niet. Extensies zijn niet gecontroleerd.
 - `composer.lock` bevat 176 pakketten, zonder dev-pakketten en zonder Composer-plugins, die allemaal als archief worden gedownload. `vendor/` kan dus buiten de server worden opgebouwd.
 - De server bevat gegevens die nergens anders bestaan. Met een lijst van paden raakt de deploy die niet aan.
-- De enige schakelaar voor onderhoud is `offline` in `config.php`, en dat bestand laat de deploy met rust. Doordat `vendor/` van tevoren klaarstaat, verwachten we een korte storing. Die is niet gemeten.
+- Flarum core heeft geen eigen consolecommando om de onderhoudsmodus aan te zetten. Met de hand kan het wel: met `offline` in `config.php`, dat de deploy met rust laat, of voor de standen `low` en `safe` in het beheerpaneel. Zolang een update van core openstaat, toont Flarum in plaats van die twee standen de updatepagina. Doordat `vendor/` van tevoren klaarstaat, verwachten we een korte storing. Die is niet gemeten.
 
 ## Alternatieven
 
@@ -64,7 +64,7 @@ Verwijderen doet de deploy alleen in mappen die volledig van de repository zijn,
 
 - `config.php`.
 - `storage/`, ook `storage/private-shared/`. De commando's van Flarum zelf mogen de caches daarin legen.
-- Alles in `public_html/assets/` dat niet in de repository staat: de avatars, de uploads in `public_html/assets/files/`, het logo en de rest. De gecompileerde en gepubliceerde bestanden daar schrijven de commando's van Flarum zelf.
+- Alles in `public_html/assets/` dat niet in de repository staat: de avatars, de uploads in `public_html/assets/files/`, het logo en de rest. De gecompileerde en gepubliceerde bestanden in `public_html/assets/` schrijven de commando's van Flarum zelf. Uitgezonderd is `public_html/assets/styling/`: die map is volledig van de repository, dus daarin verwijdert de deploy wel.
 - De mappen van DirectAdmin: `logs/`, `stats/` en `public_ftp/`.
 - Elk ander bestand dat niet op de lijst van de deploy staat.
 
