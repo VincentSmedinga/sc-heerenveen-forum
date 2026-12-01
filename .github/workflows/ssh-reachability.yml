@@ -1,0 +1,23 @@
+# Temporary, for issue #6: can a GitHub-hosted runner reach the host over SSH?
+# It logs in nowhere and uses no secrets. Removed again before the merge.
+name: SSH reachability (temporary)
+
+on:
+  push:
+    branches: [adr-deployment]
+
+permissions: {}
+
+jobs:
+  keyscan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the host keys
+        run: |
+          ssh-keyscan -p 26 -T 20 h68.mijn.host > host_keys
+          if [ ! -s host_keys ]; then
+            echo "No host key received from h68.mijn.host on port 26." >&2
+            exit 1
+          fi
+          ssh-keygen -lf host_keys
