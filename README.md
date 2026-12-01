@@ -66,6 +66,12 @@ Met `--identity <sleutel>` kies je de SSH-sleutel. Het script stuurt `tools/sett
 
 De standaardwaarden in `tools/settings/defaults.json` komen uit een schone installatie van `composer.lock`. Hoe je die opnieuw maakt, staat in `tools/settings/defaults.php`.
 
+## Besluiten
+
+In [`docs/adr/`](docs/adr/) staan de besluiten over de opzet:
+
+- [0001: deployen](docs/adr/0001-deployment.md): GitHub Actions deployt over SSH. Die deploy-workflow bestaat nog niet.
+
 ## Tests
 
 ```bash
