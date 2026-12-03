@@ -52,6 +52,12 @@ Het image `composer:2` gebruikt de nieuwste PHP (nu 8.5), productie draait 8.4. 
 
 Werk `composer.lock` alleen bij met een bewuste update, zodat productie dezelfde versies houdt.
 
+## Updates
+
+Dependabot stelt elke maandag updates voor ([`.github/dependabot.yml`](.github/dependabot.yml)). De kleine updates en patches van Flarum en de extensies komen samen in één pull request, en de beveiligingsupdates ook. Een grote update krijgt een eigen pull request. Een nieuwe versie wacht drie dagen voordat Dependabot hem voorstelt; een beveiligingsupdate wacht niet.
+
+Er is nog geen CI. Draai vóór het mergen van een update de tests en probeer de update uit.
+
 ## Instellingen uit de database
 
 Wat in het beheerpaneel is ingesteld, staat in de database: welke extensies aanstaan, het uiterlijk, de instellingen van Flarum en de extensies, de groepen en rechten, de tags en de rangen. [`data/settings/`](data/settings/) is daar een momentopname van, met een samenvatting van wat afwijkt van een schone installatie.
