@@ -1,0 +1,30 @@
+# Weekly dependency updates, set up like the other projects' (#19). Why the file looks like this:
+# - cooldown: a new release waits three days before it is proposed, so a broken or malicious one is
+#   usually pulled first (security updates don't wait);
+# - groups: the minor and patch updates of Flarum and its extensions come as one pull request a week,
+#   and the security updates of a week as one too, instead of a pull request per package. A major
+#   update gets a pull request of its own;
+# - commit-message: every title reads `chore(deps): ...`, a Conventional Commits title.
+# There is no CI yet: run the tests and try an update before merging it (README.md, Updates).
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Amsterdam
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: chore
+      prefix-development: chore
+      include: scope
+    groups:
+      production:
+        dependency-type: production
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        patterns: ['*']
