@@ -26,7 +26,7 @@
         "flarum/approval": "*",
         "flarum/audit": "*",
         "flarum/bbcode": "*",
-        "flarum/core": "^2.0.0-rc.8",
+        "flarum/core": "^2.0",
         "flarum/emoji": "*",
         "flarum/flags": "*",
         "flarum/gdpr": "*",
@@ -54,6 +54,6 @@
         "preferred-install": "dist",
         "sort-packages": true
     },
-    "minimum-stability": "beta",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }
