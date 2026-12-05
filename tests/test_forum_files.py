@@ -1,4 +1,5 @@
 """Tests for the forum's files in the repository: what Git tracks and what it ignores."""
+import json
 import subprocess
 import unittest
 from pathlib import Path
@@ -83,6 +84,36 @@ class TrackedFilesTest(unittest.TestCase):
     def test_the_console_script_is_executable(self):
         mode = git("ls-files", "-s", "flarum").stdout.split()[0]
         self.assertEqual(mode, "100755")
+
+
+class ComposerStabilityTest(unittest.TestCase):
+    PRE_RELEASE_ALLOWED = {"fof/gamification"}
+
+    def setUp(self):
+        self.manifest = json.loads((ROOT / "composer.json").read_text())
+        self.lock = json.loads((ROOT / "composer.lock").read_text())
+
+    def test_composer_chooses_stable_versions(self):
+        self.assertEqual(self.manifest["minimum-stability"], "stable")
+        self.assertEqual(self.lock["minimum-stability"], "stable")
+
+    def test_only_the_listed_packages_may_be_a_pre_release(self):
+        flagged = {
+            name
+            for name, constraint in self.manifest["require"].items()
+            if "@" in constraint
+        }
+        self.assertEqual(flagged, self.PRE_RELEASE_ALLOWED)
+        self.assertEqual(set(self.lock["stability-flags"]), self.PRE_RELEASE_ALLOWED)
+
+    def test_the_lock_file_holds_no_other_pre_release(self):
+        markers = ("alpha", "beta", "rc", "dev")
+        pre_releases = {
+            package["name"]
+            for package in self.lock["packages"]
+            if any(marker in package["version"].lower() for marker in markers)
+        }
+        self.assertLessEqual(pre_releases, self.PRE_RELEASE_ALLOWED)
 
 
 if __name__ == "__main__":

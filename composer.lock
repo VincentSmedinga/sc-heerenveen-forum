@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "026db5e20d8abe26a4280b5946d695a5",
+    "content-hash": "2f9b51355badc4f62821fafd44011347",
     "packages": [
         {
             "name": "asispts/http-accept",
@@ -12984,7 +12984,7 @@
     ],
     "packages-dev": [],
     "aliases": [],
-    "minimum-stability": "beta",
+    "minimum-stability": "stable",
     "stability-flags": {
         "fof/gamification": 10
     },

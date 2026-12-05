@@ -56,6 +56,8 @@ Werk `composer.lock` alleen bij met een bewuste update, zodat productie dezelfde
 
 Dependabot stelt elke maandag updates voor ([`.github/dependabot.yml`](.github/dependabot.yml)). De kleine updates en patches van Flarum en de extensies komen samen in één pull request, en de beveiligingsupdates ook. Een grote update krijgt een eigen pull request. Een nieuwe versie wacht drie dagen voordat Dependabot hem voorstelt; een beveiligingsupdate wacht niet.
 
+Composer kiest alleen stabiele versies (`"minimum-stability": "stable"` in `composer.json`), zodat een update of Dependabot geen bèta van een volgende Flarum-versie binnenhaalt. De enige uitzondering is `fof/gamification`, dat nog geen stabiele versie voor Flarum 2 heeft en daarom als `^2.0@beta` is vereist. Heeft een nieuwe extensie alleen een voorlopige versie, geef die dan net zo'n eigen uitzondering.
+
 Er is nog geen CI. Draai vóór het mergen van een update de tests en probeer de update uit.
 
 ## Instellingen uit de database
