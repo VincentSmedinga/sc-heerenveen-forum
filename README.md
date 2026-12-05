@@ -1,7 +1,7 @@
 # sc-heerenveen-forum
 Het forum over sc Heerenveen – sinds 1998.
 
-Het forum draait op [Flarum](https://flarum.org/) 2 (`2.0.0-rc.8`) op [forum.heerenveen.org](https://forum.heerenveen.org/). Deze repository bevat de code ervan, overgenomen van de productieserver. De eerste commit is het schone Flarum-skelet `v2.0.0-rc.8`; elke commit daarna voegt één wijziging van productie toe.
+Het forum draait op [Flarum](https://flarum.org/) 2 (`2.0.2`) op [forum.heerenveen.org](https://forum.heerenveen.org/). Deze repository bevat de code ervan, overgenomen van de productieserver. De eerste commit is het schone Flarum-skelet `v2.0.0-rc.8`; elke commit daarna voegt één wijziging van productie toe.
 
 ## Structuur
 
